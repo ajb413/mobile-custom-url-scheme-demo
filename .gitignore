@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+
+# iOS
+Pods/
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdata/
+
+# Android
+local.properties
+.gradle/
+**/android/app/build/
+**/android/build/
+
+# Metro
+.metro-health-check*
+
+# OS
+.DS_Store
+
+# Buck
+buck-out/
+.buckd/

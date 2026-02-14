@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecting...</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: -apple-system, sans-serif;
+        background: #f5f5f5;
+      }
+      p { font-size: 18px; color: #333; }
+      #countdown { font-size: 48px; font-weight: bold; color: #007AFF; margin-bottom: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="countdown">3</div>
+    <p id="message">Redirecting...</p>
+    <script>
+      // Read query parameters from the current page URL
+      var params = {};
+      var qs = window.location.search.substring(1);
+      if (qs) {
+        qs.split('&').forEach(function (pair) {
+          var parts = pair.split('=');
+          params[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1] || '');
+        });
+      }
+
+      var missing = [];
+      if (!params.cexAppRedirect) missing.push('cexAppRedirect');
+      if (!params.returnToApp) missing.push('returnToApp');
+
+      if (missing.length > 0) {
+        document.getElementById('countdown').style.display = 'none';
+        document.getElementById('message').style.color = '#FF3B30';
+        document.getElementById('message').textContent =
+          'Error: missing URL parameter(s): ' + missing.join(', ');
+      } else {
+        var separator = params.cexAppRedirect.indexOf('?') !== -1 ? '&' : '?';
+        var redirectUrl = params.cexAppRedirect + separator + 'returnToApp=' + encodeURIComponent(params.returnToApp);
+
+        // 3-second countdown
+        var remaining = 3;
+        var countdownEl = document.getElementById('countdown');
+        var timer = setInterval(function () {
+          remaining--;
+          countdownEl.textContent = remaining;
+          if (remaining <= 0) {
+            clearInterval(timer);
+            countdownEl.style.display = 'none';
+            document.getElementById('message').textContent = 'Tap the X to return';
+            window.location.href = redirectUrl;
+          }
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>
